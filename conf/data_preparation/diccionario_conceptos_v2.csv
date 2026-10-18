@@ -61,9 +61,9 @@ id_concepto,nombre_concepto,id_clase_erp,categoria_costo_macro,tipo_movimiento,e
 113,INCAPACIDAD INTEGRAL EG A CARGO DE LA EPS,55,7. Incapacidades y licencias,Devengado empleado,NO,SI,66.67,3
 114,LICENCIA INTEGRAL MATERNIDAD/PATERNIDAD,56,7. Incapacidades y licencias,Devengado empleado,SI,SI,100.0,3
 115,INCAPACIDAD COMPENSADA INTEGRAL,57,7. Incapacidades y licencias,Devengado empleado,SI,SI,33.33,3
-116,INCAPACIDAD EG &GT; 180 DIAS A CARGO DE LA AFP,58,7. Incapacidades y licencias,Devengado empleado,NO,SI,50.0,3
+116,INCAPACIDAD EG > 180 DIAS A CARGO DE LA AFP,58,7. Incapacidades y licencias,Devengado empleado,NO,SI,50.0,3
 117,INCAPACIDAD INTEGRAL EG > 180 DIAS A CARGO DE LA AFP,59,7. Incapacidades y licencias,Devengado empleado,NO,SI,50.0,3
-118,INCAPACIDAD EG &GT; 90 DIAS A CARGO DE LA EPS,60,7. Incapacidades y licencias,Devengado empleado,NO,SI,50.0,3
+118,INCAPACIDAD EG > 90 DIAS A CARGO DE LA EPS,60,7. Incapacidades y licencias,Devengado empleado,NO,SI,50.0,3
 119,INCAPACIDAD INTEGRAL EG > 90 DIAS A CARGO DE LA EPS,61,7. Incapacidades y licencias,Devengado empleado,NO,SI,50.0,3
 120,INCAPACIDAD NO PAGADA,62,7. Incapacidades y licencias,Devengado empleado,NO,SI,0.0,3
 200,PRIMA DE SERVICIOS,5,6. Prestaciones sociales legales,Devengado empleado,SI,SI,100.0,3
