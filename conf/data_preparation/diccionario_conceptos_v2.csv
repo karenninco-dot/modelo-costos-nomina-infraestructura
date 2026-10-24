@@ -1,0 +1,144 @@
+id_concepto,nombre_concepto,id_clase_erp,categoria_costo_macro,tipo_movimiento,es_costo_mano_obra,es_flujo_caja,porc_basico_ref,periodicidad_erp
+1,SUELDO ORDINARIO,1,1. Salario y conceptos salariales base,Devengado empleado,SI,SI,100.0,3
+2,SALARIO INTEGRAL,18,1. Salario y conceptos salariales base,Devengado empleado,SI,SI,70.0,3
+3,FACTOR PRESTACIONAL INTEGRAL,19,1. Salario y conceptos salariales base,Devengado empleado,SI,SI,30.0,3
+4,APOYO ECONOMICO APRENDIZAJE,35,1. Salario y conceptos salariales base,Devengado empleado,SI,SI,100.0,3
+5,AUXILIO DE TRANSPORTE,2,2. Auxilios legales (transporte/conectividad),Devengado empleado,SI,SI,100.0,3
+6,RETROACTIVIDAD SALARIO,20,1. Salario y conceptos salariales base,Devengado empleado,SI,SI,100.0,3
+7,INCAPACIDAD COMPENSADA0,40,7. Incapacidades y licencias,Devengado empleado,SI,SI,100.0,3
+8,RECARGO NOCTURNO,46,3. Horas extra y recargos,Devengado empleado,SI,SI,35.0,3
+9,HORAS EXTRAS FESTIVAS DIURNAS,32,3. Horas extra y recargos,Devengado empleado,SI,SI,215.0,3
+10,HORAS EXTRAS FESTIVAS NOCTURNAS,32,3. Horas extra y recargos,Devengado empleado,SI,SI,265.0,3
+11,HORAS EXTRAS DIURNAS,32,3. Horas extra y recargos,Devengado empleado,SI,SI,125.0,3
+12,HORAS EXTRAS NOCTURNAS,32,3. Horas extra y recargos,Devengado empleado,SI,SI,175.0,3
+13,FESTIVO LABORADO 0.90,32,3. Horas extra y recargos,Devengado empleado,SI,SI,90.0,3
+14,RECARGO FESTIVO NOCTURNO,32,3. Horas extra y recargos,Devengado empleado,SI,SI,125.0,3
+15,DESCANSO COMPENSATORIO REMUNERADO,46,4. Descansos y permisos remunerados,Devengado empleado,SI,SI,100.0,2
+16,DESCANSO COMPENSATORIO DISFRUTADO,4,4. Descansos y permisos remunerados,Devengado empleado,SI,SI,100.0,3
+17,PERMISO REMUNERADO,4,4. Descansos y permisos remunerados,Devengado empleado,SI,SI,100.0,3
+18,EXTRALEGAL,36,10b. Auxilios y bonificaciones extralegales no salariales,Devengado empleado,SI,SI,100.0,3
+19,COMISIONES,33,10a. Auxilios y bonificaciones extralegales salariales,Devengado empleado,SI,SI,100.0,3
+20,FESTIVO LABORADO NO COMPENSADO 1.90,32,3. Horas extra y recargos,Devengado empleado,SI,SI,190.0,3
+21,LICENCIA REMUNERADA,4,4. Descansos y permisos remunerados,Devengado empleado,SI,SI,100.0,3
+22,FLEXIBILIZACION,29,10b. Auxilios y bonificaciones extralegales no salariales,Devengado empleado,SI,SI,100.0,3
+23,PAGO DE TERCERO,40,10b. Auxilios y bonificaciones extralegales no salariales,Devengado empleado,NO,SI,100.0,3
+24,DESCANSO COMPENSATORIO CORRIDO,4,4. Descansos y permisos remunerados,Devengado empleado,SI,SI,100.0,3
+25,NO SUJETO A RETENCION,63,"11. Deducciones, préstamos y pagos a terceros (no es costo MO)",Pase por terceros / préstamo,NO,NO,100.0,3
+26,COMISION SALARIO INTEGRAL,64,10a. Auxilios y bonificaciones extralegales salariales,Devengado empleado,SI,SI,100.0,3
+27,BONIFICACION,36,10b. Auxilios y bonificaciones extralegales no salariales,Devengado empleado,SI,SI,100.0,3
+28,DOTACIONES A EMPLEADOS,40,10b. Auxilios y bonificaciones extralegales no salariales,Devengado empleado,SI,SI,100.0,3
+29,AUXILIO MATRIMONIO,36,10b. Auxilios y bonificaciones extralegales no salariales,Devengado empleado,SI,SI,100.0,3
+30,GASTOS DE TRANSPORTE EMPLEADOS,36,10b. Auxilios y bonificaciones extralegales no salariales,Devengado empleado,SI,SI,100.0,3
+31,AUXILIO DE ESTUDIOS,36,10b. Auxilios y bonificaciones extralegales no salariales,Devengado empleado,SI,SI,100.0,3
+32,BONO CANASTA FAMILIAR,36,10b. Auxilios y bonificaciones extralegales no salariales,Devengado empleado,SI,SI,100.0,3
+33,AUXILIO DE LOCALIZACION,36,10b. Auxilios y bonificaciones extralegales no salariales,Devengado empleado,SI,SI,100.0,3
+34,BONIFICACION POR PRODUCCION,33,10a. Auxilios y bonificaciones extralegales salariales,Devengado empleado,SI,SI,100.0,3
+35,DEVOLUCIONES,40,10b. Auxilios y bonificaciones extralegales no salariales,Devengado empleado,NO,SI,100.0,3
+36,DESEMBOLSO DE PRESTAMO,40,10b. Auxilios y bonificaciones extralegales no salariales,Devengado empleado,NO,SI,100.0,3
+37,REINTEGRO,40,10b. Auxilios y bonificaciones extralegales no salariales,Devengado empleado,NO,SI,100.0,3
+38,AGUINALDO NAVIDEÑO,36,10b. Auxilios y bonificaciones extralegales no salariales,Devengado empleado,SI,SI,100.0,3
+39,PRIMA MERA LIBERALIDAD,36,10b. Auxilios y bonificaciones extralegales no salariales,Devengado empleado,SI,SI,100.0,3
+40,PRIMA DE ANTIGUEDAD,36,10b. Auxilios y bonificaciones extralegales no salariales,Devengado empleado,SI,SI,100.0,3
+41,GASTOS DE REPRESENTACION,40,10b. Auxilios y bonificaciones extralegales no salariales,Devengado empleado,SI,SI,100.0,3
+42,AUXILIO CALAMIDAD,36,10b. Auxilios y bonificaciones extralegales no salariales,Devengado empleado,SI,SI,100.0,3
+43,RECONOCIMIENTO AFC,40,10b. Auxilios y bonificaciones extralegales no salariales,Devengado empleado,NO,SI,100.0,3
+44,LICENCIA REMUNERADA COMPENSABLE,4,4. Descansos y permisos remunerados,Devengado empleado,SI,SI,100.0,3
+45,LICENCIA POR LUTO,4,4. Descansos y permisos remunerados,Devengado empleado,SI,SI,100.0,3
+55,AUXILIO DE CONECTIVIDAD,2,2. Auxilios legales (transporte/conectividad),Devengado empleado,SI,SI,100.0,2
+100,INCAPACIDAD AT/EP A CARGO DE LA EMPRESA,44,7. Incapacidades y licencias,Devengado empleado,SI,SI,100.0,3
+101,INCAPACIDAD EG A CARGO DE LA EMPRESA,13,7. Incapacidades y licencias,Devengado empleado,SI,SI,66.67,3
+102,INCAPACIDAD EG A CARGO DEL FONDO,12,7. Incapacidades y licencias,Devengado empleado,NO,SI,66.67,3
+103,LICENCIA MATERNIDAD/PATERNIDAD,43,7. Incapacidades y licencias,Devengado empleado,SI,SI,100.0,3
+104,INCAPACIDAD AT/EP A CARGO DE LA ARL,45,7. Incapacidades y licencias,Devengado empleado,SI,SI,100.0,3
+105,INCAPACIDAD COMPENSADA,14,7. Incapacidades y licencias,Devengado empleado,SI,SI,100.0,3
+106,INCAPACIDAD APRENDIZ AT/EP A CARGO DE LA EMPRESA,38,7. Incapacidades y licencias,Devengado empleado,SI,SI,100.0,3
+107,INCAPACIDAD APRENDIZ EG A CARGO DE LA EMPRESA,42,7. Incapacidades y licencias,Devengado empleado,SI,SI,100.0,3
+108,INCAPACIDAD APRENDIZ AT/EP A CARGO DE LA ARL,50,7. Incapacidades y licencias,Devengado empleado,SI,SI,100.0,3
+109,INCAPACIDAD APRENDIZ EG A CARGO DE LA EPS,51,7. Incapacidades y licencias,Devengado empleado,NO,SI,66.67,3
+110,INCAPACIDAD INTEGRAL AT/EP A CARGO DE LA EMPRESA,52,7. Incapacidades y licencias,Devengado empleado,SI,SI,100.0,3
+111,INCAPACIDAD INTEGRAL EG A CARGO DE LA EMPRESA,53,7. Incapacidades y licencias,Devengado empleado,SI,SI,66.67,3
+112,INCAPACIDAD INTEGRAL AT/EP A CARGO DE LA ARL,54,7. Incapacidades y licencias,Devengado empleado,SI,SI,100.0,3
+113,INCAPACIDAD INTEGRAL EG A CARGO DE LA EPS,55,7. Incapacidades y licencias,Devengado empleado,NO,SI,66.67,3
+114,LICENCIA INTEGRAL MATERNIDAD/PATERNIDAD,56,7. Incapacidades y licencias,Devengado empleado,SI,SI,100.0,3
+115,INCAPACIDAD COMPENSADA INTEGRAL,57,7. Incapacidades y licencias,Devengado empleado,SI,SI,33.33,3
+116,INCAPACIDAD EG > 180 DIAS A CARGO DE LA AFP,58,7. Incapacidades y licencias,Devengado empleado,NO,SI,50.0,3
+117,INCAPACIDAD INTEGRAL EG > 180 DIAS A CARGO DE LA AFP,59,7. Incapacidades y licencias,Devengado empleado,NO,SI,50.0,3
+118,INCAPACIDAD EG > 90 DIAS A CARGO DE LA EPS,60,7. Incapacidades y licencias,Devengado empleado,NO,SI,50.0,3
+119,INCAPACIDAD INTEGRAL EG > 90 DIAS A CARGO DE LA EPS,61,7. Incapacidades y licencias,Devengado empleado,NO,SI,50.0,3
+120,INCAPACIDAD NO PAGADA,62,7. Incapacidades y licencias,Devengado empleado,NO,SI,0.0,3
+200,PRIMA DE SERVICIOS,5,6. Prestaciones sociales legales,Devengado empleado,SI,SI,100.0,3
+201,CESANTIAS,15,6. Prestaciones sociales legales,Devengado empleado,SI,SI,100.0,3
+202,INTERESES CESANTIAS,16,6. Prestaciones sociales legales,Devengado empleado,SI,SI,12.0,3
+203,VACACIONES EN TIEMPO,8,6. Prestaciones sociales legales,Devengado empleado,SI,SI,100.0,3
+204,DOMINICAL EN VACACIONES,11,6. Prestaciones sociales legales,Devengado empleado,SI,SI,100.0,3
+205,VACACIONES EN DINERO,9,6. Prestaciones sociales legales,Devengado empleado,SI,SI,100.0,3
+206,VACACIONES POR RETIRO,10,6. Prestaciones sociales legales,Devengado empleado,SI,SI,100.0,3
+207,INDEMNIZACION,17,6. Prestaciones sociales legales,Devengado empleado,SI,SI,100.0,3
+208,PRIMA EXTRALEGAL,6,10b. Auxilios y bonificaciones extralegales no salariales,Devengado empleado,SI,SI,100.0,3
+209,PRIMA DE VACACIONES,7,10b. Auxilios y bonificaciones extralegales no salariales,Devengado empleado,SI,SI,100.0,3
+500,APORTE SALUD,21,8a. Seguridad social - aporte empleado (deducción),Deducción empleado,NO,NO,4.0,3
+501,APORTE PENSION,22,8a. Seguridad social - aporte empleado (deducción),Deducción empleado,NO,NO,4.0,3
+502,FONDO DE SOLIDARIDAD PENSIONAL,23,8a. Seguridad social - aporte empleado (deducción),Deducción empleado,NO,NO,1.0,3
+503,RETENCION FUENTE OBLIGATORIA,28,"11. Deducciones, préstamos y pagos a terceros (no es costo MO)",Deducción empleado,NO,NO,75.0,3
+504,SANCION Y FALTA,3,5. Ausentismo no remunerado y sanciones,Deducción empleado,NO,NO,100.0,3
+505,MAYOR VALOR PAGADO SALARIO,69,"11. Deducciones, préstamos y pagos a terceros (no es costo MO)",Pase por terceros / préstamo,NO,NO,100.0,3
+506,APORTE VOLUNTARIO,24,"11. Deducciones, préstamos y pagos a terceros (no es costo MO)",Pase por terceros / préstamo,NO,NO,100.0,3
+507,EMBARGO DE ALIMENTOS,26,"11. Deducciones, préstamos y pagos a terceros (no es costo MO)",Pase por terceros / préstamo,NO,NO,100.0,3
+508,EMBARGO EJECUTIVO,27,"11. Deducciones, préstamos y pagos a terceros (no es costo MO)",Pase por terceros / préstamo,NO,NO,100.0,3
+509,EMBARGO COOPERATIVO,26,"11. Deducciones, préstamos y pagos a terceros (no es costo MO)",Pase por terceros / préstamo,NO,NO,100.0,3
+510,FALTA INJUSTIFICADA,3,5. Ausentismo no remunerado y sanciones,Deducción empleado,NO,NO,100.0,3
+511,LICENCIA NO REMUNERADA,3,5. Ausentismo no remunerado y sanciones,Deducción empleado,NO,NO,100.0,3
+512,RETENCION FUENTE PRIMA,28,"11. Deducciones, préstamos y pagos a terceros (no es costo MO)",Deducción empleado,NO,NO,75.0,3
+513,RETENCION FUENTE INDEMNIZACION,28,"11. Deducciones, préstamos y pagos a terceros (no es costo MO)",Deducción empleado,NO,NO,75.0,3
+514,UPC ADICIONAL,37,"11. Deducciones, préstamos y pagos a terceros (no es costo MO)",Pase por terceros / préstamo,NO,NO,100.0,3
+515,PERMISO NO REMUNERADO,3,5. Ausentismo no remunerado y sanciones,Deducción empleado,NO,NO,100.0,3
+516,RETENCION FUENTE APORTE ADICIONAL,37,"11. Deducciones, préstamos y pagos a terceros (no es costo MO)",Deducción empleado,NO,NO,100.0,3
+520,APORTE VOLUNTARIO PENSION EMPLEADOR,24,10b. Auxilios y bonificaciones extralegales no salariales,Aporte empleador,SI,SI,100.0,3
+521,APORTE PENSION VOLUNTARIA EMPLEADO,24,"11. Deducciones, préstamos y pagos a terceros (no es costo MO)",Pase por terceros / préstamo,NO,NO,100.0,3
+522,PLAN DE AHORRO MUTUO,24,"11. Deducciones, préstamos y pagos a terceros (no es costo MO)",Pase por terceros / préstamo,NO,NO,100.0,3
+600,PRESTAMO,25,"11. Deducciones, préstamos y pagos a terceros (no es costo MO)",Pase por terceros / préstamo,NO,NO,100.0,3
+601,DEDUCCION A TERCERO,37,"11. Deducciones, préstamos y pagos a terceros (no es costo MO)",Pase por terceros / préstamo,NO,NO,100.0,3
+603,APORTE CUENTAS AFC,24,"11. Deducciones, préstamos y pagos a terceros (no es costo MO)",Pase por terceros / préstamo,NO,NO,100.0,3
+605,MAYOR VALOR PAGADO,37,"11. Deducciones, préstamos y pagos a terceros (no es costo MO)",Pase por terceros / préstamo,NO,NO,100.0,3
+606,MAYOR VALOR PAGADO DOMINICAL ORDINARIO,37,"11. Deducciones, préstamos y pagos a terceros (no es costo MO)",Pase por terceros / préstamo,NO,NO,100.0,3
+607,MAYOR VALOR PAGADO PRIMA DE SERVICIOS,37,"11. Deducciones, préstamos y pagos a terceros (no es costo MO)",Pase por terceros / préstamo,NO,NO,100.0,3
+608,MAYOR VALOR PAGADO CESANTIAS,37,"11. Deducciones, préstamos y pagos a terceros (no es costo MO)",Pase por terceros / préstamo,NO,NO,100.0,3
+609,MAYOR VALOR PAGADO INT CESANTIAS,37,"11. Deducciones, préstamos y pagos a terceros (no es costo MO)",Pase por terceros / préstamo,NO,NO,100.0,3
+610,DEVOLUCION AGUINALDO,37,"11. Deducciones, préstamos y pagos a terceros (no es costo MO)",Pase por terceros / préstamo,NO,NO,100.0,3
+611,DEDUCCION FUNERARIA,37,"11. Deducciones, préstamos y pagos a terceros (no es costo MO)",Pase por terceros / préstamo,NO,NO,100.0,3
+612,POLIZA DE VIDA,37,"11. Deducciones, préstamos y pagos a terceros (no es costo MO)",Pase por terceros / préstamo,NO,NO,100.0,3
+613,FALTANTES CON ALMACEN,37,"11. Deducciones, préstamos y pagos a terceros (no es costo MO)",Pase por terceros / préstamo,NO,NO,100.0,3
+614,COBRO ANTICIPO DE SALARIO,37,"11. Deducciones, préstamos y pagos a terceros (no es costo MO)",Pase por terceros / préstamo,NO,NO,100.0,3
+615,COBRO SERVICIO DE TELEFONO,37,"11. Deducciones, préstamos y pagos a terceros (no es costo MO)",Pase por terceros / préstamo,NO,NO,100.0,3
+616,DEDUCCION BONO CANASTA FAMILIAR,37,"11. Deducciones, préstamos y pagos a terceros (no es costo MO)",Pase por terceros / préstamo,NO,NO,100.0,3
+617,SEGUROS GIR,37,"11. Deducciones, préstamos y pagos a terceros (no es costo MO)",Pase por terceros / préstamo,NO,NO,100.0,3
+618,PRESTAMOS A EMPLEADOS,37,"11. Deducciones, préstamos y pagos a terceros (no es costo MO)",Pase por terceros / préstamo,NO,NO,100.0,3
+619,PRESTAMO COMFENALCO,37,"11. Deducciones, préstamos y pagos a terceros (no es costo MO)",Pase por terceros / préstamo,NO,NO,100.0,3
+620,PRESTAMO BCO. OCCIDENTE,37,"11. Deducciones, préstamos y pagos a terceros (no es costo MO)",Pase por terceros / préstamo,NO,NO,100.0,3
+621,PRESTAMO PICHINCHA,37,"11. Deducciones, préstamos y pagos a terceros (no es costo MO)",Pase por terceros / préstamo,NO,NO,100.0,3
+622,PRESTAMO BANCO ITAU,37,"11. Deducciones, préstamos y pagos a terceros (no es costo MO)",Pase por terceros / préstamo,NO,NO,100.0,3
+623,PRESTAMO BCO. BOGOTA,37,"11. Deducciones, préstamos y pagos a terceros (no es costo MO)",Pase por terceros / préstamo,NO,NO,100.0,3
+624,PRESTAMO BCO. DAVIVIENDA,37,"11. Deducciones, préstamos y pagos a terceros (no es costo MO)",Pase por terceros / préstamo,NO,NO,100.0,3
+625,PRESTAMO CALAMIDAD DOMESTICA,37,"11. Deducciones, préstamos y pagos a terceros (no es costo MO)",Pase por terceros / préstamo,NO,NO,100.0,3
+626,INTERESES DE PRESTAMOS,37,"11. Deducciones, préstamos y pagos a terceros (no es costo MO)",Pase por terceros / préstamo,NO,NO,100.0,3
+627,APORTE CUENTAS AFC BANCOLOMBIA,24,"11. Deducciones, préstamos y pagos a terceros (no es costo MO)",Pase por terceros / préstamo,NO,NO,100.0,3
+628,APORTE CUENTAS AFC DAVIVIENDA,24,"11. Deducciones, préstamos y pagos a terceros (no es costo MO)",Pase por terceros / préstamo,NO,NO,100.0,3
+629,APORTE CUENTAS AFC AV VILLAS,24,"11. Deducciones, préstamos y pagos a terceros (no es costo MO)",Pase por terceros / préstamo,NO,NO,100.0,3
+630,APORTE VOLUNTARIO ALLIANZ,24,"11. Deducciones, préstamos y pagos a terceros (no es costo MO)",Pase por terceros / préstamo,NO,NO,100.0,3
+631,APORTE VOLUNTARIO PROTECCION,24,"11. Deducciones, préstamos y pagos a terceros (no es costo MO)",Pase por terceros / préstamo,NO,NO,100.0,3
+632,DEDUCCION PENSION DTO 558 DE 2020,37,"11. Deducciones, préstamos y pagos a terceros (no es costo MO)",Pase por terceros / préstamo,NO,NO,100.0,3
+633,APORTE CUENTAS AFC BOGOTA,24,"11. Deducciones, préstamos y pagos a terceros (no es costo MO)",Pase por terceros / préstamo,NO,NO,100.0,3
+800,PROVISION PRIMA LEGAL,48,9. Provisiones contables,Provisión contable,SI,NO,100.0,3
+801,PROVISION CESANTIAS,47,9. Provisiones contables,Provisión contable,SI,NO,100.0,3
+802,PROVISION INTERESES,47,9. Provisiones contables,Provisión contable,SI,NO,100.0,3
+803,PROVISION VACACIONES,49,9. Provisiones contables,Provisión contable,SI,NO,100.0,3
+900,APORTE SALUD EMPLEADOR,30,8b. Seguridad social y parafiscales - aporte empleador,Aporte empleador,SI,SI,8.5,3
+901,APORTE PENSION EMPLEADOR,30,8b. Seguridad social y parafiscales - aporte empleador,Aporte empleador,SI,SI,12.0,3
+902,APORTE ARP,30,8b. Seguridad social y parafiscales - aporte empleador,Aporte empleador,SI,SI,0.0,3
+903,APORTE CAJA,30,8b. Seguridad social y parafiscales - aporte empleador,Aporte empleador,SI,SI,4.0,3
+904,APORTES ICBF,30,8b. Seguridad social y parafiscales - aporte empleador,Aporte empleador,SI,SI,3.0,3
+905,APORTES SENA,30,8b. Seguridad social y parafiscales - aporte empleador,Aporte empleador,SI,SI,2.0,3
+906,IBC AUTOLIQUIDACION,30,"11. Deducciones, préstamos y pagos a terceros (no es costo MO)",Cuenta técnica (balance),NO,NO,100.0,3
+907,PROMEDIO RETENCION EN LA FUENTE,30,"11. Deducciones, préstamos y pagos a terceros (no es costo MO)",Cuenta técnica (balance),NO,NO,75.0,3
+999,COMODIN,30,"11. Deducciones, préstamos y pagos a terceros (no es costo MO)",Cuenta técnica (balance),NO,NO,100.0,3
+9999,SALARIOS X PAGAR,,12. Cuenta técnica / neto a pagar (excluir del costo),Cuenta técnica (balance),NO,NO,,
