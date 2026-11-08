@@ -14,6 +14,7 @@ from data.consolidado import (
     construir_consolidado,
     contar_ingresos_retiros,
     listar_contratos_con_pago,
+    marcar_ingresos_retiros,
     marcar_movimientos,
     ordenar_consolidado,
     sumar_por_centro_mes,
@@ -158,21 +159,28 @@ def test_ingresos_y_retiros(consolidado: pd.DataFrame) -> None:
     assert retiros.iloc[:3].tolist() == [0, 0, 1]
 
 
-def test_ingresos_y_retiros_con_varios_meses_por_contrato() -> None:
-    """Un contrato que pasa de un centro a otro ingresa al segundo y se retira del primero."""
-    contratos = pd.DataFrame(
-        {
-            "centro": [1, 1, 1, 2, 2],
-            "periodo": pd.to_datetime(
-                ["2024-01-01", "2024-02-01", "2024-03-01", "2024-03-01", "2024-04-01"]
-            ),
-            "contrato": [7, 7, 8, 7, 8],
-        }
-    )
+def test_traslado_de_ida_y_vuelta_cuenta_en_los_dos_centros() -> None:
+    """El contrato 7 va del centro 1 al 2 en marzo y vuelve en mayo: cada centro ve sus cambios."""
+    meses = ["2024-01-01", "2024-02-01", "2024-03-01", "2024-04-01", "2024-05-01", "2024-06-01"]
+    centros = [1, 1, 2, 2, 1, 1]
+    contratos = pd.DataFrame({"centro": centros, "periodo": pd.to_datetime(meses), "contrato": 7})
     rotacion = contar_ingresos_retiros(contratos).set_index(["centro", "periodo"])
-    assert rotacion.loc[(2, pd.Timestamp("2024-03-01")), "ingresos"] == 1
+    cambios_de_centro = 2
     assert rotacion.loc[(1, pd.Timestamp("2024-02-01")), "retiros"] == 1
-    assert rotacion.loc[(1, pd.Timestamp("2024-03-01")), "retiros"] == 1
+    assert rotacion.loc[(2, pd.Timestamp("2024-03-01")), "ingresos"] == 1
+    assert rotacion.loc[(2, pd.Timestamp("2024-04-01")), "retiros"] == 1
+    assert rotacion.loc[(1, pd.Timestamp("2024-05-01")), "ingresos"] == 1
+    assert rotacion["ingresos"].sum() == rotacion["retiros"].sum() == cambios_de_centro
+
+
+def test_marcar_ingresos_retiros_no_marca_los_bordes() -> None:
+    """Primer y último mes de los datos: sin ingreso ni retiro marcados."""
+    contratos = pd.DataFrame(
+        {"centro": 1, "periodo": pd.to_datetime(["2024-01-01", "2024-02-01"]), "contrato": 7}
+    )
+    marcas = marcar_ingresos_retiros(contratos)
+    assert marcas["mes_de_ingreso"].tolist() == [False, False]
+    assert marcas["mes_de_retiro"].tolist() == [False, False]
 
 
 def test_contratos_con_pago_excluye_debitos_en_cero(diccionario: pd.DataFrame) -> None:

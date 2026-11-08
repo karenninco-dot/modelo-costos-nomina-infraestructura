@@ -14,9 +14,12 @@ Reglas:
   conceptos con es_costo_mano_obra = SI.
 - Personal activo: contratos con al menos un pago de flujo de caja (débito mayor que cero en un
   concepto de flujo de caja) en el centro y el mes, incluidas las personas que se retiran.
-- Ingreso y retiro de un contrato en un centro: su primer y su último mes con pagos de flujo
-  de caja en el centro. Los ingresos del primer mes de los datos y los retiros del último mes
-  quedan vacíos, porque los datos no permiten saber si lo son.
+- Ingreso de un contrato a un centro: mes con pagos de flujo de caja en el centro sin pagos en
+  el mes anterior. Retiro: mes con pagos sin pagos en el mes siguiente. Así, un traslado de ida y
+  vuelta entre centros se cuenta como retiro e ingreso en los dos centros. Los conteos describen
+  cada centro: incluyen los traslados y no miden la rotación de la empresa. Los ingresos del
+  primer mes de los datos y los retiros del último quedan vacíos, porque los datos no permiten
+  saber si lo son.
 - La integración conserva todas las combinaciones centro-mes de la nómina; el plan queda vacío
   donde no existe.
 """
@@ -213,6 +216,34 @@ def listar_contratos_con_pago(movimientos: pd.DataFrame) -> pd.DataFrame:
     return movimientos.loc[pagos, ["centro", "periodo", "contrato"]].drop_duplicates()
 
 
+def marcar_ingresos_retiros(contratos: pd.DataFrame) -> pd.DataFrame:
+    """Marca los meses en que cada contrato ingresa a un centro o se retira de él.
+
+    Args:
+        contratos: Contratos con pago por centro y mes (salida de listar_contratos_con_pago).
+
+    Returns:
+        Los contratos con mes_de_ingreso (sin pagos en el centro el mes anterior) y
+        mes_de_retiro (sin pagos en el centro el mes siguiente); ambos falsos en el primer y el
+        último mes de los datos, respectivamente.
+    """
+    claves = ["centro", "contrato", "periodo"]
+    datos = contratos[claves].copy()
+    un_mes = pd.DateOffset(months=1)
+    tenia_anterior = datos.assign(periodo=datos["periodo"] + un_mes, tenia_anterior=True)
+    tiene_siguiente = datos.assign(periodo=datos["periodo"] - un_mes, tiene_siguiente=True)
+    datos = datos.merge(tenia_anterior, on=claves, how="left", validate="one_to_one").merge(
+        tiene_siguiente, on=claves, how="left", validate="one_to_one"
+    )
+    datos["mes_de_ingreso"] = datos["tenia_anterior"].isna() & (
+        datos["periodo"] > datos["periodo"].min()
+    )
+    datos["mes_de_retiro"] = datos["tiene_siguiente"].isna() & (
+        datos["periodo"] < datos["periodo"].max()
+    )
+    return datos.drop(columns=["tenia_anterior", "tiene_siguiente"])
+
+
 def contar_ingresos_retiros(contratos: pd.DataFrame) -> pd.DataFrame:
     """Cuenta los contratos que ingresan y los que se retiran de cada centro en cada mes.
 
@@ -223,26 +254,15 @@ def contar_ingresos_retiros(contratos: pd.DataFrame) -> pd.DataFrame:
         Una fila por centro y mes con ingresos y retiros; vacíos los ingresos del primer mes
         de los datos y los retiros del último.
     """
-    primer_mes_datos = contratos["periodo"].min()
-    ultimo_mes_datos = contratos["periodo"].max()
-    meses = contratos.groupby(["centro", "contrato"])["periodo"].agg(
-        primer_mes="min", ultimo_mes="max"
-    )
-    datos = contratos.merge(meses.reset_index(), on=["centro", "contrato"])
-    datos["mes_de_ingreso"] = (datos["periodo"] == datos["primer_mes"]) & (
-        datos["periodo"] > primer_mes_datos
-    )
-    datos["mes_de_retiro"] = (datos["periodo"] == datos["ultimo_mes"]) & (
-        datos["periodo"] < ultimo_mes_datos
-    )
+    datos = marcar_ingresos_retiros(contratos)
     rotacion = (
         datos.groupby(LLAVE_CENTRO_MES)
         .agg(ingresos=("mes_de_ingreso", "sum"), retiros=("mes_de_retiro", "sum"))
         .astype("Int64")
         .reset_index()
     )
-    rotacion.loc[rotacion["periodo"] == primer_mes_datos, "ingresos"] = pd.NA
-    rotacion.loc[rotacion["periodo"] == ultimo_mes_datos, "retiros"] = pd.NA
+    rotacion.loc[rotacion["periodo"] == datos["periodo"].min(), "ingresos"] = pd.NA
+    rotacion.loc[rotacion["periodo"] == datos["periodo"].max(), "retiros"] = pd.NA
     return rotacion
 
 
