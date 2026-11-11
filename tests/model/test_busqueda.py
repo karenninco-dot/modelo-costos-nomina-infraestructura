@@ -359,3 +359,36 @@ def test_todas_las_combinaciones_dentro_del_rango(tmp_path: Path, tecnica: str) 
     tabla = pd.DataFrame([e.hiperparametros for e in busqueda.registro.evaluaciones.values()])
     assert tabla["a"].between(ESPACIO[0][1], ESPACIO[0][2]).all()
     assert tabla["b"].between(10 ** ESPACIO[1][1], 10 ** ESPACIO[1][2]).all()
+
+
+def test_decodificar_escala_real_y_desconocida() -> None:
+    """La escala real redondea a 6 decimales; una escala desconocida se detiene con mensaje."""
+    assert bq.decodificar([("f", 0.5, 1.0, "real")], [0.12345678]) == {"f": 0.123457}
+    with pytest.raises(ValueError, match="Escala desconocida"):
+        bq.decodificar([("f", 0, 1, "cuadrada")], [0.5])
+
+
+def test_normalizar_evalua_una_sola_vez_el_mismo_modelo(tmp_path: Path) -> None:
+    """Dos combinaciones que solo difieren en algo que no aplica se evalúan una sola vez."""
+    errores = ErroresFicticios()
+
+    def sin_b_si_a_es_1(hiperparametros: dict[str, Any]) -> dict[str, Any]:
+        if hiperparametros["a"] == 1:
+            return {"a": 1, "b": 0.0}
+        return dict(hiperparametros)
+
+    busqueda = crear_busqueda(tmp_path / "r.csv", errores, normalizar=sin_b_si_a_es_1)
+    resultado = bq.busqueda_rejilla(busqueda, REJILLA)
+    assert errores.llamadas == COMBINACIONES_REJILLA - 1
+    assert len(busqueda.registro) == COMBINACIONES_REJILLA - 1
+    assert busqueda.preparar({"a": 1, "b": 1.0}) == {"a": 1, "b": 0.0}
+    assert resultado.hiperparametros == {"a": 3, "b": 0.1}
+
+
+def test_rejilla_como_lista_de_rejillas(tmp_path: Path) -> None:
+    """La rejilla acepta una lista de rejillas, como ParameterGrid, sin repetir combinaciones."""
+    errores = ErroresFicticios()
+    rejillas: list[dict[str, list[Any]]] = [{"a": [1], "b": [0.1]}, {"a": [3, 5], "b": [1.0]}]
+    resultado = bq.busqueda_rejilla(crear_busqueda(tmp_path / "r.csv", errores), rejillas)
+    assert errores.llamadas == 1 + 2
+    assert resultado.hiperparametros == {"a": 1, "b": 0.1}

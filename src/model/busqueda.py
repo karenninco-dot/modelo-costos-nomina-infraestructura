@@ -245,6 +245,7 @@ class BusquedaReanudable:
         registro: RegistroBusqueda,
         calcular_errores: Callable[[dict[str, Any]], np.ndarray],
         limite_segundos: float | None = None,
+        normalizar: Callable[[dict[str, Any]], dict[str, Any]] | None = None,
     ) -> None:
         """Prepara la búsqueda.
 
@@ -252,12 +253,19 @@ class BusquedaReanudable:
             registro: Registro donde se buscan y se guardan las evaluaciones.
             calcular_errores: Entrena y evalúa una combinación; devuelve el error de cada vuelta.
             limite_segundos: Tiempo máximo para empezar evaluaciones nuevas (None = sin límite).
+            normalizar: Quita los hiperparámetros que no aplican antes de buscar o evaluar, para
+                que dos combinaciones que dan el mismo modelo se evalúen una sola vez.
         """
         self.registro = registro
         self.calcular_errores = calcular_errores
         self.limite_segundos = limite_segundos
+        self.normalizar = normalizar
         self.inicio = time.monotonic()
         self.evaluaciones_nuevas = 0
+
+    def preparar(self, hiperparametros: dict[str, Any]) -> dict[str, Any]:
+        """Hiperparámetros normalizados (sin cambios si no hay normalizador)."""
+        return self.normalizar(hiperparametros) if self.normalizar else dict(hiperparametros)
 
     def evaluar(self, hiperparametros: dict[str, Any]) -> float:
         """Devuelve el error promedio de una combinación (guardado o calculado ahora).
@@ -265,6 +273,7 @@ class BusquedaReanudable:
         Raises:
             TiempoAgotado: Si hay que calcular una combinación nueva y ya pasó el límite.
         """
+        hiperparametros = self.preparar(hiperparametros)
         guardada = self.registro.buscar(hiperparametros)
         if guardada is not None:
             return guardada.error_promedio
@@ -302,7 +311,7 @@ def _resultado(
         guardada = busqueda.registro.mejor()
         hiperparametros, error = guardada.hiperparametros, guardada.error_promedio
     else:
-        hiperparametros = json.loads(clave_hiperparametros(mejor))
+        hiperparametros = json.loads(clave_hiperparametros(busqueda.preparar(mejor)))
         error = busqueda.evaluar(mejor)
     return ResultadoBusqueda(
         hiperparametros=hiperparametros,
@@ -315,13 +324,14 @@ def _resultado(
 
 
 def busqueda_rejilla(
-    busqueda: BusquedaReanudable, rejilla: dict[str, list[Any]]
+    busqueda: BusquedaReanudable,
+    rejilla: dict[str, list[Any]] | list[dict[str, list[Any]]],
 ) -> ResultadoBusqueda:
     """Evalúa todas las combinaciones de la rejilla en el mismo orden de GridSearchCV.
 
     Args:
         busqueda: Búsqueda con su registro.
-        rejilla: Valores de cada hiperparámetro.
+        rejilla: Valores de cada hiperparámetro, o una lista de rejillas (como en ParameterGrid).
 
     Returns:
         La combinación con menor error promedio (la primera, si hay empates) y la evolución
@@ -334,7 +344,7 @@ def busqueda_rejilla(
         for combinacion in ParameterGrid(rejilla):
             error = busqueda.evaluar(dict(combinacion))
             if error < menor:
-                mejor, menor = dict(combinacion), error
+                mejor, menor = busqueda.preparar(dict(combinacion)), error
             evolucion.append(menor)
     except TiempoAgotado:
         return _resultado(busqueda, evolucion)
@@ -345,16 +355,27 @@ def decodificar(espacio: Espacio, posicion: Iterable[float]) -> dict[str, Any]:
     """Convierte una posición del espacio de búsqueda en hiperparámetros.
 
     Args:
-        espacio: Lista de (nombre, mínimo, máximo, escala); la escala es "entero" (se redondea)
-            o "log10" (la posición es el exponente y el valor se redondea a 6 decimales).
+        espacio: Lista de (nombre, mínimo, máximo, escala); la escala es "entero" (se redondea),
+            "real" (se redondea a 6 decimales) o "log10" (la posición es el exponente y el valor
+            se redondea a 6 decimales).
         posicion: Valor de cada dimensión.
 
     Returns:
         Hiperparámetros con su nombre.
+
+    Raises:
+        ValueError: Si una escala no es "entero", "real" ni "log10".
     """
     valores: dict[str, Any] = {}
     for (nombre, _, _, escala), valor in zip(espacio, posicion, strict=True):
-        valores[nombre] = int(np.rint(valor)) if escala == "entero" else float(round(10**valor, 6))
+        if escala == "entero":
+            valores[nombre] = int(np.rint(valor))
+        elif escala == "real":
+            valores[nombre] = float(round(valor, 6))
+        elif escala == "log10":
+            valores[nombre] = float(round(10**valor, 6))
+        else:
+            raise ValueError(f"Escala desconocida: {escala}")
     return valores
 
 
