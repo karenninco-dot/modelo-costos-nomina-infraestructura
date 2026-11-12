@@ -122,6 +122,7 @@ def _rejilla_svm(opciones: Hiperparametros) -> list[dict[str, list[Any]]]:
 
 
 def _crear_knn(h: Hiperparametros) -> KNeighborsRegressor:
+    """KNN; el máximo de vecinos (30) es menor que las filas de aprendizaje de cualquier vuelta (90)."""
     return KNeighborsRegressor(n_neighbors=h["vecinos"], weights=h["peso"], p=h["distancia_p"])
 
 
