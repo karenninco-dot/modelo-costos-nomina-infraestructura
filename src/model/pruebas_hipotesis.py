@@ -7,6 +7,8 @@ se comparan dentro de cada bloque. Pruebas incluidas:
   Herrera, 2008).
 - Análisis de varianza con bloques (dos factores sin interacción: candidato y bloque) y Tukey
   con el error cuadrático medio de ese análisis.
+- Prueba confirmatoria de un modelo frente a un control: Wilcoxon de rangos con signo pareada
+  por bloque, de dos colas, con la corrección de Holm entre las métricas comparadas.
 
 En todas, un puesto menor es un error menor.
 """
@@ -19,6 +21,7 @@ from scipy import stats
 
 BLOQUE = ["vuelta", "horizonte"]
 ALFA = 0.05
+CEROS_WILCOXON = "wilcox"
 
 
 def tabla_bloques(
@@ -211,3 +214,56 @@ def tukey_bloques(tabla: pd.DataFrame, alfa: float = ALFA) -> tuple[float, pd.Da
     valores_p = stats.studentized_range.sf(diferencias / error, candidatos, gl_error)
     np.fill_diagonal(valores_p, 1.0)
     return q_critico * error, pd.DataFrame(valores_p, index=medias.index, columns=medias.index)
+
+
+def prueba_confirmatoria(
+    metricas: pd.DataFrame,
+    modelo: str,
+    control: str,
+    metricas_comparadas: list[str],
+    alfa: float = ALFA,
+) -> pd.DataFrame:
+    """Compara un modelo con un control, bloque por bloque, con la prueba de Wilcoxon y Holm.
+
+    En cada métrica se calcula la diferencia (modelo - control) de cada bloque y la prueba de
+    rangos con signo de dos colas; las diferencias iguales a cero se descartan
+    (zero_method="wilcox"). Los valores p se ajustan con Holm entre las métricas.
+
+    Args:
+        metricas: Una fila por candidato, vuelta y horizonte con las métricas comparadas.
+        modelo: Candidato que se evalúa.
+        control: Candidato de referencia.
+        metricas_comparadas: Columnas de error que se comparan.
+        alfa: Nivel de significancia.
+
+    Returns:
+        Una fila por métrica con los promedios, la mediana de la diferencia, los bloques en los
+        que el modelo tiene menor error y los iguales, el estadístico W, el valor p, el método
+        (exacto si no hay ceros ni empates; si no, aproximación normal), el valor p ajustado con
+        Holm y si el modelo es mejor que el control (p ajustado < alfa y mediana < 0).
+    """
+    filas = []
+    for metrica in metricas_comparadas:
+        tabla = tabla_bloques(metricas, valor=metrica)
+        diferencia = tabla[modelo] - tabla[control]
+        resultado = stats.wilcoxon(diferencia, zero_method=CEROS_WILCOXON, alternative="two-sided")
+        exacto = bool((diferencia != 0).all() and not diferencia.abs().duplicated().any())
+        filas.append(
+            {
+                "metrica": metrica,
+                "promedio_modelo": tabla[modelo].mean(),
+                f"promedio_{control}": tabla[control].mean(),
+                "mediana_diferencia": diferencia.median(),
+                "bloques_modelo_menor": int((diferencia < 0).sum()),
+                "bloques_iguales": int((diferencia == 0).sum()),
+                "estadistico_W": float(resultado.statistic),
+                "p": float(resultado.pvalue),
+                "metodo": "exacto" if exacto else "aproximación normal",
+            }
+        )
+    confirmatoria = pd.DataFrame(filas).set_index("metrica")
+    confirmatoria["p_holm"] = holm(confirmatoria["p"])
+    confirmatoria[f"mejor_que_{control}"] = (confirmatoria["p_holm"] < alfa) & (
+        confirmatoria["mediana_diferencia"] < 0
+    )
+    return confirmatoria

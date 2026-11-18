@@ -9,8 +9,13 @@ from joblib import parallel_config
 from sklearn.dummy import DummyRegressor
 from sklearn.tree import DecisionTreeRegressor
 
-from model.evaluacion import errores_por_vuelta, proyectar_por_vuelta
-from model.metricas import error_total_pct
+from model.evaluacion import (
+    errores_por_vuelta,
+    metricas_por_vuelta,
+    proyectar_candidatos,
+    proyectar_por_vuelta,
+)
+from model.metricas import error_total_pct, metricas_proyeccion
 
 MESES = pd.date_range("2024-01-01", periods=8, freq="MS")
 
@@ -122,3 +127,59 @@ def test_proyectar_mes_no_posterior_se_detiene(datos: pd.DataFrame, origenes: pd
     mal.loc[1, "mes_validado"] = mal.loc[1, "origen"] - pd.DateOffset(months=1)
     with pytest.raises(ValueError, match="posterior al origen"):
         proyectar_por_vuelta(DummyRegressor, datos, ["x"], mal)
+
+
+def test_candidatos_en_las_mismas_vueltas(datos: pd.DataFrame, origenes: pd.DataFrame) -> None:
+    """Cada candidato se proyecta como con proyectar_por_vuelta y en el orden recibido."""
+
+    def crear() -> DecisionTreeRegressor:
+        return DecisionTreeRegressor(max_depth=2, random_state=0)
+
+    candidatos = {"arbol": (["x"], crear), "promedio": (["x"], DummyRegressor)}
+    proyecciones = proyectar_candidatos(candidatos, datos, origenes)
+    assert proyecciones["candidato"].unique().tolist() == ["arbol", "promedio"]
+    for nombre, (variables, crear_candidato) in candidatos.items():
+        esperado = proyectar_por_vuelta(crear_candidato, datos, variables, origenes)
+        obtenido = proyecciones[proyecciones["candidato"] == nombre].drop(columns="candidato")
+        pd.testing.assert_frame_equal(obtenido.reset_index(drop=True), esperado)
+
+
+def test_metricas_de_cada_candidato_vuelta_y_horizonte(
+    datos: pd.DataFrame, origenes: pd.DataFrame
+) -> None:
+    """Una fila por candidato, vuelta y horizonte con las métricas de ese mes, ordenada."""
+    candidatos = {"z": (["x"], DummyRegressor), "a": (["x"], DummyRegressor)}
+    proyecciones = proyectar_candidatos(candidatos, datos, origenes)
+    metricas = metricas_por_vuelta(proyecciones)
+    assert len(metricas) == len(origenes) * len(candidatos)
+    assert list(metricas.columns[:4]) == ["candidato", "vuelta", "horizonte", "mes_validado"]
+    assert metricas["candidato"].tolist() == ["a"] * 4 + ["z"] * 4
+    for fila in metricas.itertuples():
+        grupo = proyecciones[
+            (proyecciones["candidato"] == fila.candidato)
+            & (proyecciones["vuelta"] == fila.vuelta)
+            & (proyecciones["horizonte"] == fila.horizonte)
+        ]
+        assert fila.mes_validado == grupo["periodo"].iloc[0]
+        esperado = metricas_proyeccion(grupo["flujo_caja"], grupo["proyectado"])
+        for nombre, valor in esperado.items():
+            assert getattr(fila, nombre) == valor
+
+
+def test_metricas_con_valores_calculados_a_mano() -> None:
+    """Dos centros proyectados en un mes: error del total y MAE calculados a mano."""
+    proyecciones = pd.DataFrame(
+        {
+            "centro": [1, 2],
+            "periodo": [MESES[4]] * 2,
+            "flujo_caja": [100e6, 50e6],
+            "vuelta": [1, 1],
+            "horizonte": [1, 1],
+            "proyectado": [110e6, 46e6],
+            "candidato": ["m", "m"],
+        }
+    )
+    fila = metricas_por_vuelta(proyecciones).iloc[0]
+    assert fila["error_total_pct"] == pytest.approx(4.0)  # |156 - 150| / 150
+    assert fila["sesgo_total_pct"] == pytest.approx(4.0)
+    assert fila["mae_millones"] == pytest.approx(7.0)  # (10 + 4) / 2

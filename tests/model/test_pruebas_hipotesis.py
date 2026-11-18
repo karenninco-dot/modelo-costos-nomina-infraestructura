@@ -196,3 +196,65 @@ def test_tukey_con_bloques(tabla: pd.DataFrame) -> None:
                 difiere = abs(medias[i] - medias[j]) > diferencia
                 assert (valores_p.loc[i, j] < ph.ALFA) == difiere
     assert (np.diag(valores_p) == 1.0).all()
+
+
+def _dos_metricas(modelo: list[float], control: list[float], mae: list[float]) -> pd.DataFrame:
+    """Métricas en formato largo: error del total del modelo y del control, y un MAE."""
+    total = _metricas({"m": modelo, "r": control})
+    mae_largo = _metricas({"m": mae, "r": [0.0] * len(mae)}).rename(
+        columns={"error_total_pct": "mae_millones"}
+    )
+    return total.merge(mae_largo, on=["vuelta", "horizonte", "candidato"])
+
+
+W_A_MANO = 6.0
+GANA_A_MANO = 5
+
+
+def test_confirmatoria_calculada_a_mano() -> None:
+    """Diferencias -1, -2, -3, -4, -5, +6: W = 6 y p exacto de dos colas = 28/64."""
+    control = [10.0] * 6
+    modelo = [9.0, 8.0, 7.0, 6.0, 5.0, 16.0]
+    metricas = _dos_metricas(modelo, control, [1.0, 2.0, 3.0, 4.0, 5.0, 6.0])
+    resultado = ph.prueba_confirmatoria(metricas, "m", "r", ["error_total_pct"])
+    fila = resultado.loc["error_total_pct"]
+    assert fila["estadistico_W"] == W_A_MANO
+    assert fila["p"] == pytest.approx(28 / 64)
+    assert fila["metodo"] == "exacto"
+    assert fila["mediana_diferencia"] == pytest.approx(-2.5)  # (-3 - 2) / 2
+    assert fila["bloques_modelo_menor"] == GANA_A_MANO
+    assert fila["bloques_iguales"] == 0
+    assert fila["promedio_modelo"] == pytest.approx(51 / 6)
+    assert fila["promedio_r"] == pytest.approx(10.0)
+    assert fila["p_holm"] == fila["p"]
+    assert not fila["mejor_que_r"]
+
+
+def test_confirmatoria_holm_entre_metricas_y_regla_de_mejora() -> None:
+    """Holm ajusta entre métricas; 'mejor' exige p ajustado < alfa y mediana negativa."""
+    control = [10.0] * 10
+    modelo = [10.0 - k for k in range(1, 11)]  # el modelo gana en los 10 bloques
+    peor = [float(k) for k in range(1, 11)]  # en el MAE el modelo pierde en los 10 bloques
+    metricas = _dos_metricas(modelo, control, peor)
+    resultado = ph.prueba_confirmatoria(metricas, "m", "r", ["error_total_pct", "mae_millones"])
+    p = {m: stats.wilcoxon([-k for k in range(1, 11)]).pvalue for m in resultado.index}
+    assert resultado["p"].to_dict() == pytest.approx(p)
+    assert resultado["p_holm"].to_numpy() == pytest.approx(ph.holm(resultado["p"]).to_numpy())
+    assert resultado.loc["error_total_pct", "p_holm"] == pytest.approx(2 * p["error_total_pct"])
+    assert resultado.loc["error_total_pct", "mejor_que_r"]
+    assert resultado.loc["mae_millones", "p_holm"] < ph.ALFA
+    assert not resultado.loc["mae_millones", "mejor_que_r"]
+
+
+def test_confirmatoria_con_ceros_y_empates_usa_la_normal() -> None:
+    """Los bloques iguales se cuentan y se descartan; con ceros o empates no es exacta."""
+    control = [5.0] * 8
+    modelo = [5.0, 4.0, 4.0, 3.0, 2.0, 1.0, 6.0, 0.5]
+    metricas = _dos_metricas(modelo, control, [0.0] * 8)
+    fila = ph.prueba_confirmatoria(metricas, "m", "r", ["error_total_pct"]).loc["error_total_pct"]
+    diferencia = np.array(modelo) - np.array(control)
+    esperado = stats.wilcoxon(diferencia, zero_method="wilcox", alternative="two-sided")
+    assert fila["bloques_iguales"] == 1
+    assert fila["metodo"] == "aproximación normal"
+    assert fila["p"] == pytest.approx(esperado.pvalue)
+    assert fila["estadistico_W"] == esperado.statistic

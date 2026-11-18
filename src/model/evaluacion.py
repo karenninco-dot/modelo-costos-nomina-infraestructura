@@ -13,7 +13,10 @@ import numpy as np
 import pandas as pd
 from joblib import Parallel, delayed
 
+from model.metricas import metricas_proyeccion
+
 Metrica = Callable[[pd.Series, pd.Series], float]
+Candidato = tuple[list[str], Callable[[], Any]]
 
 
 def _evaluar_vuelta(
@@ -122,3 +125,53 @@ def proyectar_por_vuelta(
     return pd.concat(partes, ignore_index=True).sort_values(
         ["vuelta", "horizonte", "centro"], ignore_index=True
     )
+
+
+def proyectar_candidatos(
+    candidatos: dict[str, Candidato], datos: pd.DataFrame, vueltas: pd.DataFrame
+) -> pd.DataFrame:
+    """Proyección de varios candidatos en las mismas vueltas, con un ajuste por vuelta.
+
+    Sirve para comparar en los mismos centro-mes el modelo seleccionado y las reglas del
+    modelo base, en la validación, en la prueba o en meses nuevos.
+
+    Args:
+        candidatos: Nombre de cada candidato con sus variables de entrada y la función sin
+            argumentos que devuelve el modelo nuevo sin ajustar.
+        datos: Centro-mes con centro, periodo, flujo_caja y las variables de los candidatos.
+        vueltas: Una fila por vuelta y horizonte con vuelta, origen, horizonte y mes_validado.
+
+    Returns:
+        Las proyecciones de `proyectar_por_vuelta` con la columna candidato, en el orden de los
+        candidatos recibidos.
+    """
+    partes = [
+        proyectar_por_vuelta(crear, datos, variables, vueltas).assign(candidato=nombre)
+        for nombre, (variables, crear) in candidatos.items()
+    ]
+    return pd.concat(partes, ignore_index=True)
+
+
+def metricas_por_vuelta(proyecciones: pd.DataFrame) -> pd.DataFrame:
+    """Métricas de cada candidato en cada vuelta y horizonte.
+
+    Args:
+        proyecciones: Resultado de `proyectar_candidatos`.
+
+    Returns:
+        Una fila por candidato, vuelta y horizonte con el mes proyectado y las métricas de
+        `model.metricas.metricas_proyeccion`, ordenada por candidato, vuelta y horizonte.
+    """
+    filas = [
+        {
+            "candidato": candidato,
+            "vuelta": vuelta,
+            "horizonte": horizonte,
+            "mes_validado": grupo["periodo"].iloc[0],
+            **metricas_proyeccion(grupo["flujo_caja"], grupo["proyectado"]),
+        }
+        for (candidato, vuelta, horizonte), grupo in proyecciones.groupby(
+            ["candidato", "vuelta", "horizonte"], sort=False
+        )
+    ]
+    return pd.DataFrame(filas).sort_values(["candidato", "vuelta", "horizonte"], ignore_index=True)
