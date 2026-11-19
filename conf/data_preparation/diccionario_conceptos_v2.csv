@@ -93,6 +93,7 @@ id_concepto,nombre_concepto,id_clase_erp,categoria_costo_macro,tipo_movimiento,e
 514,UPC ADICIONAL,37,"11. Deducciones, préstamos y pagos a terceros (no es costo MO)",Pase por terceros / préstamo,NO,NO,100.0,3
 515,PERMISO NO REMUNERADO,3,5. Ausentismo no remunerado y sanciones,Deducción empleado,NO,NO,100.0,3
 516,RETENCION FUENTE APORTE ADICIONAL,37,"11. Deducciones, préstamos y pagos a terceros (no es costo MO)",Deducción empleado,NO,NO,100.0,3
+517,CUOTA ALIMENTARIA VOLUNTARIA,37,"11. Deducciones, préstamos y pagos a terceros (no es costo MO)",Pase por terceros / préstamo,NO,NO,100.0,3
 520,APORTE VOLUNTARIO PENSION EMPLEADOR,24,10b. Auxilios y bonificaciones extralegales no salariales,Aporte empleador,SI,SI,100.0,3
 521,APORTE PENSION VOLUNTARIA EMPLEADO,24,"11. Deducciones, préstamos y pagos a terceros (no es costo MO)",Pase por terceros / préstamo,NO,NO,100.0,3
 522,PLAN DE AHORRO MUTUO,24,"11. Deducciones, préstamos y pagos a terceros (no es costo MO)",Pase por terceros / préstamo,NO,NO,100.0,3
