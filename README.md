@@ -1,171 +1,57 @@
-# Template for data science with Python 3.12 and devcontainer
+# Modelo predictivo de costos de nómina para proyectos de infraestructura en Colombia
 
-[![Python 3.12](https://img.shields.io/badge/python-3.12-blue?logo=python&logoColor=white)](https://www.python.org/downloads/release/python-3120/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![codecov](https://codecov.io/gh/JoseRZapata/data-science-project-template/branch/main/graph/badge.svg?token=G9K6YJ8J6W)](https://codecov.io/gh/JoseRZapata/data-science-project-template)
-[![uv](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/uv/main/assets/badge/v0.json)](https://github.com/astral-sh/uv)
-[![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/charliermarsh/ruff/main/assets/badge/v2.json)](https://github.com/charliermarsh/ruff)
-[![pre-commit](https://img.shields.io/badge/pre--commit-enabled-brightgreen?logo=pre-commit&logoColor=white)](https://github.com/pre-commit/pre-commit)
-[![security: bandit](https://img.shields.io/badge/security-bandit-yellow.svg)](https://github.com/PyCQA/bandit)
-[![Checked with mypy](https://www.mypy-lang.org/static/mypy_badge.svg)](https://mypy-lang.org/)
+Repositorio del trabajo de grado de la Maestría en Ciencia de Datos de la Universidad Pontificia Bolivariana (Medellín), elaborado por Karen Giselle Ninco Losada y dirigido por John Fernando Vargas Buitrago.
 
-This is a data science project template created with [Cookiecutter] to help you start your next data science or machine learning project quickly and efficiently. It includes a well-organized folder structure, essential tools for code quality, testing, and documentation, and follows best practices in the industry.
+## De qué trata
 
-Using the data science project template <https://github.com/JoseRZapata/data-science-project-template>
+El proyecto proyecta el flujo de caja de la nómina de cada centro de costo de una empresa de ingeniería de infraestructura para los tres meses siguientes al último mes cerrado. Para hacerlo, usa los informes de nómina del ERP y la información de control de costos. El total de la empresa es la suma de los centros de costo. El trabajo siguió la metodología CRISP-DM.
 
-- `Python` = `3.12`
-- `devcontainer` to work in `VSCode` or [GitHub Codespaces](https://github.com/features/codespaces) using the same environment as in production.
+- **Modelo seleccionado:** gradient boosting ajustado con un algoritmo genético y refinado después. Proyecta el costo por persona en logaritmo y lo multiplica por el personal del mes.
+- **Evaluación:** validación cruzada anidada con orígenes de pronóstico que avanzan, un periodo de prueba de agosto de 2025 a julio de 2026 y los meses de agosto a octubre de 2026. En los tres periodos se comparó con dos reglas de referencia (modelo base).
+- **Tablero SIAN:** construido en Power BI, muestra el costo histórico, la proyección de los tres meses siguientes y el seguimiento de lo proyectado frente a lo pagado.
 
-## ✨ Features and Tools
+El documento del trabajo de grado presenta el desarrollo completo, los resultados y sus limitaciones.
 
-Information about all the features and tools used in this project: <https://joserzapata.github.io/data-science-project-template/#features-and-tools>
+## Datos
 
-Features                                     | Package  | Why?
- ---                                         | ---      | ---
-Dependencies and env                         | [UV] | [article](https://astral.sh/blog/uv)
-Lint - Format, sort imports  (Code Quality)  | [Ruff] | [article](https://www.sicara.fr/blog-technique/boost-code-quality-ruff-linter)
-Static type checking                         | [Mypy] | [article](https://python.plainenglish.io/does-python-need-types-79753b88f521)
-code security                                | [bandit] | [article](https://blog.bytehackr.in/secure-your-python-code-with-bandit)
-Code quality & security each commit          | [pre-commit] | [article](https://dev.to/techishdeep/maximize-your-python-efficiency-with-pre-commit-a-complete-but-concise-guide-39a5)
-Test code                                    | [Pytest] | [article](https://realpython.com/pytest-python-testing/)
-Test coverage                                | [coverage.py] [codecov] | [article](https://martinxpn.medium.com/test-coverage-in-python-with-pytest-86-100-days-of-python-a3205c77296)
-Project Template                             | [Cruft] or [Cookiecutter] | [article](https://medium.com/@bctello8/standardizing-dbt-projects-at-scale-with-cookiecutter-and-cruft-20acc4dc3f74)
-Folder structure for data science projects   | [Data structure] | [article](https://towardsdatascience.com/the-importance-of-layered-thinking-in-data-engineering-a09f685edc71)
-Template for pull requests                   | [Pull Request template] | [article](https://www.awesomecodereviews.com/pull-request-template/)
-Template for notebooks                       | [Notebook template] |
+Los datos de nómina y de control de costos **no se incluyen en el repositorio**, por la confidencialidad de la información de la organización y porque los extractos originales contienen datos personales. La carpeta `data/` está excluida del control de versiones. Los notebooks conservan sus salidas: tablas y gráficos calculados por centro de costo y mes, sin datos de personas.
 
-## Set up the environment
+## Estructura
 
-1. Initialize git in local:
-
-    ```bash
-    make init_git
-    ```
-
-1. Set up the environment:
-
-    ```bash
-    make install_env
-    ```
-
-1. Activate virtual environment:
-
-    ```bash
-    source .venv/bin/activate
-    ```
-
-1. Install libraries for data science and machine learning:
-
-    ```bash
-    make install_data_libs
-    ```
-
-## Install dependencies
-
-After init the environment to install a new package, run:
-
-```bash
-uv add <package-name>
+```
+conf/data_preparation/   Diccionario de conceptos de nómina y tabla de nombres equivalentes
+notebooks/               Notebooks de cada etapa, numerados en el orden en que se desarrollaron
+src/data/                Lectura y consolidación de la nómina, integración con control de costos,
+                         construcción de variables y entrada del modelo
+src/model/               Reglas del modelo base, métricas, preprocesamiento, formas de proyectar,
+                         espacios de búsqueda, búsqueda de hiperparámetros, validación cruzada
+                         anidada, stacking, pruebas de hipótesis y modelo final
+src/pipelines/training_pipeline/   Programas de la búsqueda anidada, el stacking y el refinamiento
+tests/                   Pruebas automáticas de los módulos, con datos ficticios
+data/                    Capas de datos 01 a 08 (no incluidas)
 ```
 
-Example to install [plotly](https://plotly.com/python/) in dev group:
+## Notebooks por fase de CRISP-DM
+
+| Fase | Notebooks |
+|---|---|
+| Comprensión de los datos | `01` Obtención de los datos · `02.1`, `02.2` Exploración inicial de la nómina y de control de costos · `03.1`, `03.2`, `03.3` Análisis univariable, bivariable y multivariable |
+| Preparación de los datos | `04.1` Construcción e integración del consolidado · `04.2` Ingeniería de variables · `04.3` Selección de variables, partición y preprocesamiento |
+| Modelado | `05.1` Modelo base · `05.2` Entrenamiento con configuración estándar · `05.3` Ajuste, selección y evaluación en la validación cruzada anidada · `05.4` Refinamiento y evaluación final |
+| Evaluación | `05.3`, `05.4` Pruebas de hipótesis y evaluación en la prueba · `06.1` Interpretación de las variables · `06.2` Análisis de los errores · `06.3` Sensibilidad al personal planificado · `07.2` Proyección y comparación con los meses nuevos · `07.3` Error por centro y del total en tres periodos |
+| Despliegue | `07.1` Preparación de la nómina de los meses nuevos · `07.4` Proyección para el tablero · `08.1` Base histórica del tablero |
+
+## Cómo instalar y ejecutar las pruebas
+
+Requisitos: Python 3.12 y [uv](https://github.com/astral-sh/uv).
 
 ```bash
-uv add --group dev plotly
+make install_env   # crea el ambiente con uv e instala pre-commit
+make test          # ejecuta las pruebas automáticas con cobertura
 ```
 
-## 🗃️ Project structure
+Las pruebas usan datos ficticios, así que se pueden ejecutar sin los datos de la organización. Para volver a ejecutar los notebooks se necesitan los archivos de `data/`, que no se publican.
 
-- [Data structure]
-- [Pipelines based on Feature/Training/Inference Pipelines](https://www.hopsworks.ai/post/mlops-to-ml-systems-with-fti-pipelines)
+## Origen
 
-```bash
-.
-├── codecov.yml                         # configuration for codecov
-├── .code_quality
-│   ├── mypy.ini                        # mypy configuration
-│   └── ruff.toml                       # ruff configuration
-├── data
-│   ├── 01_raw                          # raw immutable data
-│   ├── 02_intermediate                 # typed data
-│   ├── 03_primary                      # domain model data
-│   ├── 04_feature                      # model features
-│   ├── 05_model_input                  # often called 'master tables'
-│   ├── 06_models                       # serialized models
-│   ├── 07_model_output                 # data generated by model runs
-│   ├── 08_reporting                    # reports, results, etc
-│   └── README.md                       # description of the data structure
-├── docs                                # documentation for your project
-├── .editorconfig                       # editor configuration
-├── .github                             # github configuration
-│   ├── dependabot.md                   # github action to update dependencies
-│   ├── pull_request_template.md        # template for pull requests
-│   └── workflows                       # github actions workflows
-│       ├── ci.yml                      # run continuous integration (tests, pre-commit, etc.)
-│       ├── dependency_review.yml       # review dependencies
-│       ├── docs.yml                    # build documentation (mkdocs)
-│       └── pre-commit_autoupdate.yml   # update pre-commit hooks
-├── .gitignore                          # files to ignore in git
-├── Makefile                            # useful commands to setup environment, run tests, etc.
-├── models                              # store final models
-├── notebooks
-│   ├── 1-data                          # data extraction and cleaning
-│   ├── 2-exploration                   # exploratory data analysis (EDA)
-│   ├── 3-analysis                      # Statistical analysis, hypothesis testing.
-│   ├── 4-feat_eng                      # feature engineering (creation, selection, and transformation.)
-│   ├── 5-models                        # model training, evaluation, and hyperparameter tuning.
-│   ├── 6-interpretation                # model interpretation
-│   ├── 7-deploy                        # model packaging, deployment strategies.
-│   ├── 8-reports                       # story telling, summaries and analysis conclusions.
-│   ├── notebook_template.ipynb         # template for notebooks
-│   └── README.md                       # information about the notebooks
-├── .pre-commit-config.yaml             # configuration for pre-commit hooks
-├── pyproject.toml                      # dependencies for the python project
-├── README.md                           # description of your project
-├── src                                 # source code for use in this project
-│   ├── README.md                       # description of src structure
-│   ├── tmp_mock.py                     # example python file
-│   ├── data                            # data extraction, validation, processing, transformation
-│   ├── model                           # model training, evaluation, validation, export
-│   ├── inference                       # model prediction, serving, monitoring
-│   └── pipelines                       # orchestration of pipelines
-│       ├── feature_pipeline            # transforms raw data into features and labels
-│       ├── training_pipeline           # transforms features and labels into a model
-│       └── inference_pipeline          # takes features and a trained model for predictions
-├── tests                               # test code for your project
-│   ├── test_mock.py                    # example test file
-│   ├── data                            # tests for data module
-│   ├── model                           # tests for model module
-│   ├── inference                       # tests for inference module
-│   └── pipelines                       # tests for pipelines module
-└── .vscode                             # vscode configuration
-    ├── extensions.json                 # list of recommended extensions
-    ├── launch.json                     # vscode launch configuration
-    └── settings.json                   # vscode settings
-```
-
-## Credits
-
-This project was generated from [@JoseRZapata]'s [data science project template] template.
-
-## References
-
-- [Config devcontainer with python and UV](https://tech.dentsusoken.com/entry/2023/05/02/Dev_Container%E3%82%92%E4%BD%BF%E3%81%A3%E3%81%A6%E3%82%B9%E3%83%86%E3%83%83%E3%83%97%E3%83%90%E3%82%A4%E3%82%B9%E3%83%86%E3%83%83%E3%83%97%E3%81%A7%E4%BD%9C%E3%82%8BPython%E3%82%A2%E3%83%97%E3%83%AA%E3%82%B1)
-
----
-[@JoseRZapata]: https://github.com/JoseRZapata
-
-[bandit]: https://github.com/PyCQA/bandit
-[codecov]: https://codecov.io/
-[Cookiecutter]:https://cookiecutter.readthedocs.io/en/stable/
-[coverage.py]: https://coverage.readthedocs.io/
-[Cruft]: https://cruft.github.io/cruft/
-[data science project template]: https://github.com/JoseRZapata/data-science-project-template
-[Data structure]: https://github.com/JoseRZapata/data-science-project-template/blob/main/template-data-science-container/data/README.md
-[Mypy]: http://mypy-lang.org/
-[Notebook template]: template-data-science-container/notebooks/notebook_template.ipynb
-[pre-commit]: https://pre-commit.com/
-[Pull Request template]: template-data-science-container/.github/pull_request_template.md
-[Pytest]: https://docs.pytest.org/en/latest/
-[Ruff]: https://docs.astral.sh/ruff/
-[UV]: https://docs.astral.sh/uv/
+El repositorio se creó a partir de la plantilla de proyectos de ciencia de datos de Jose R. Zapata ([template-data-science-container](https://github.com/JoseRZapata/template-data-science-container)).
